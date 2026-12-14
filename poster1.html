@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poster 1 - Realidade Aumentada</title>
+  
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Barra superior com botão voltar e estado -->
+  <div id="ui-overlay">
+    <a href="./index.html" class="back-btn">← Voltar</a>
+    <p id="status-text">Aponta a câmara para o Poster 1...</p>
+  </div>
+
+  <a-scene 
+    mindar-image="imageTargetSrc: ./assets/targets-01.mind; uiScanning: yes;" 
+    color-space="sRGB" 
+    renderer="colorManagement: true, physicallyCorrectLights" 
+    vr-mode-ui="enabled: false" 
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <!-- Futuro modelo 3D do Poster 1 -->
+      <!-- <a-asset-item id="modelo-1" src="./assets/modelo1.glb"></a-asset-item> -->
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- Como targets-01.mind só tem 1 imagem, o índice é sempre 0 -->
+    <a-entity id="ar-target" mindar-image-target="targetIndex: 0">
+      <!-- Placeholder de teste: Cubo vermelho -->
+      <a-box 
+        position="0 0 0.25" 
+        scale="0.4 0.4 0.4" 
+        color="#E63946" 
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+      </a-box>
+
+      <!-- Substituir pelo modelo .glb mais tarde: -->
+      <!-- <a-gltf-model src="#modelo-1" position="0 0 0" scale="0.5 0.5 0.5"></a-gltf-model> -->
+    </a-entity>
+
+  </a-scene>
+
+  <script src="./script.js"></script>
+</body>
+</html>

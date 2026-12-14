@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* --- Estilos da Página de Menu (index.html) --- */
+body.menu-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #111827;
+  color: #f9fafb;
+  padding: 20px;
+}
+
+.menu-container {
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.menu-container h1 {
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+}
+
+.menu-container p {
+  color: #9ca3af;
+  margin-bottom: 28px;
+  font-size: 0.95rem;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-primary, .btn-secondary {
+  display: block;
+  padding: 14px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary {
+  background-color: #e63946;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #457b9d;
+  color: #ffffff;
+}
+
+.btn-primary:active, .btn-secondary:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* --- Estilos da Câmara AR (poster1.html e poster2.html) --- */
+body:not(.menu-page) {
+  overflow: hidden;
+}
+
+#ui-overlay {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.back-btn {
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+
+#status-text {
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  margin-left: auto;
+  margin-right: auto;
+}
