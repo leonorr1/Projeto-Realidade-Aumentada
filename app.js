@@ -1,9 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Referências de UI
   const statusBadge = document.getElementById("status-badge");
   const controlsPoster1 = document.getElementById("controls-poster-1");
   const controlsPoster2 = document.getElementById("controls-poster-2");
   const infoCard = document.getElementById("info-card");
+  const cardTitle = document.getElementById("card-title");
+  const cardText = document.getElementById("card-text");
 
   const btnAudio = document.getElementById("btn-audio");
   const bgAudio = document.getElementById("bg-audio");
@@ -15,20 +16,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnMoreInfo = document.getElementById("btn-more-info");
   const btnCloseCard = document.getElementById("btn-close-card");
 
-  // Referências A-Frame
   const target1 = document.getElementById("target-poster-1");
   const target2 = document.getElementById("target-poster-2");
-  const panelWater = document.getElementById("panel-water");
-  const panelCo2 = document.getElementById("panel-co2");
   const entityLixo = document.getElementById("entity-lixo");
   const entityCiclo = document.getElementById("entity-ciclo");
 
   let isAudioPlaying = false;
   let isAnimPaused = false;
 
+  function showCard(title, text) {
+    cardTitle.textContent = title;
+    cardText.textContent = text;
+    infoCard.classList.remove("hidden");
+  }
+
   // --- Eventos de deteção dos marcadores ---
   target1.addEventListener("targetFound", () => {
-    statusBadge.textContent = "Cartaz 1 detetado: O Problema";
+    statusBadge.textContent = "Cartaz 1: Impacto da Fast Fashion";
     controlsPoster1.classList.remove("hidden");
     controlsPoster2.classList.add("hidden");
     infoCard.classList.add("hidden");
@@ -37,12 +41,14 @@ document.addEventListener("DOMContentLoaded", () => {
   target1.addEventListener("targetLost", () => {
     statusBadge.textContent = "Aponta a câmara para um dos cartazes";
     controlsPoster1.classList.add("hidden");
+    infoCard.classList.add("hidden");
   });
 
   target2.addEventListener("targetFound", () => {
-    statusBadge.textContent = "Cartaz 2 detetado: A Solução";
+    statusBadge.textContent = "Cartaz 2: Ciclo da Doação";
     controlsPoster2.classList.remove("hidden");
     controlsPoster1.classList.add("hidden");
+    infoCard.classList.add("hidden");
   });
 
   target2.addEventListener("targetLost", () => {
@@ -51,29 +57,32 @@ document.addEventListener("DOMContentLoaded", () => {
     infoCard.classList.add("hidden");
   });
 
-  // --- Interação 1: Alternar Água vs CO2 (Cartaz 1) ---
+  // --- Interação 1: Mostrar detalhes Água vs CO₂ (Cartaz 1) ---
   btnWater.addEventListener("click", () => {
-    panelWater.setAttribute("visible", true);
-    panelCo2.setAttribute("visible", false);
     btnWater.classList.add("active");
     btnCo2.classList.remove("active");
+    showCard(
+      "Pegada Hídrica",
+      "Uma única t-shirt de algodão consome cerca de 2.700 litros de água — o equivalente ao que uma pessoa bebe em 2,5 anos.",
+    );
   });
 
   btnCo2.addEventListener("click", () => {
-    panelWater.setAttribute("visible", false);
-    panelCo2.setAttribute("visible", true);
     btnCo2.classList.add("active");
     btnWater.classList.remove("active");
+    showCard(
+      "Emissões de CO₂",
+      "A indústria da moda representa até 8% das emissões globais de gases com efeito de estufa, superando a aviação internacional.",
+    );
   });
 
   // --- Interação 2: Pausar / Retomar animação 3D ---
   function toggleAnimation() {
     isAnimPaused = !isAnimPaused;
-    const state = isAnimPaused ? "pause" : "play";
     entityLixo.setAttribute("animation", "enabled", !isAnimPaused);
     entityCiclo.setAttribute("animation", "enabled", !isAnimPaused);
 
-    const label = isAnimPaused ? "▶️ Retomar" : "⏸️ Pausar";
+    const label = isAnimPaused ? "Retomar" : "Pausar";
     btnToggleAnim1.textContent = label;
     btnToggleAnim2.textContent = label;
   }
@@ -100,7 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- Ação Cartaz 2: Abrir/Fechar cartão informativo ---
   btnMoreInfo.addEventListener("click", () => {
-    infoCard.classList.remove("hidden");
+    showCard(
+      "EcoWear",
+      "Troca, doa ou empresta roupa com outros estudantes e ajuda a manter as peças em circulação por mais tempo.",
+    );
   });
 
   btnCloseCard.addEventListener("click", () => {

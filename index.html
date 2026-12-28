@@ -1,125 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>EcoWear RA — O que a etiqueta não mostra</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>EcoWear RA — O que a etiqueta não mostra</title>
 
-  <!-- A-Frame e MindAR (Image Tracking) -->
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <!-- A-Frame e MindAR (Image Tracking) -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Overlay de Interface Mobile (UI) -->
+    <div id="ui-overlay">
+      <div id="top-bar">
+        <span id="status-badge">Aponta a câmara para um dos cartazes</span>
+        <button id="btn-audio" class="icon-btn" title="Ligar/Desligar Áudio">
+          🔇
+        </button>
+      </div>
 
-  <!-- Overlay de Interface Mobile (UI) -->
-  <div id="ui-overlay">
-    <div id="top-bar">
-      <span id="status-badge">Aponta a câmara para um dos cartazes</span>
-      <button id="btn-audio" class="icon-btn" title="Ligar/Desligar Áudio">🔇</button>
+      <!-- Cartão de informação / CTA -->
+      <div id="info-card" class="hidden">
+        <button id="btn-close-card" class="close-btn">&times;</button>
+        <h3 id="card-title">EcoWear</h3>
+        <p id="card-text">
+          Troca, doa ou empresta roupa com outros estudantes e reduz o
+          desperdício têxtil.
+        </p>
+      </div>
+
+      <!-- Controlos para o Cartaz 1 (Impacto Fast Fashion) -->
+      <div id="controls-poster-1" class="controls-bar hidden">
+        <button id="btn-water" class="action-btn active">Água</button>
+        <button id="btn-co2" class="action-btn">CO₂</button>
+        <button id="btn-toggle-anim" class="action-btn">Pausar</button>
+      </div>
+
+      <!-- Controlos para o Cartaz 2 (Ciclo da Doação) -->
+      <div id="controls-poster-2" class="controls-bar hidden">
+        <button id="btn-more-info" class="action-btn primary">
+          Como ajudar
+        </button>
+        <button id="btn-toggle-anim-2" class="action-btn">Pausar</button>
+      </div>
     </div>
 
-    <!-- Cartão de informação / CTA (Cartaz 2) -->
-    <div id="info-card" class="hidden">
-      <button id="btn-close-card" class="close-btn">&times;</button>
-      <h3 id="card-title">EcoWear</h3>
-      <p id="card-text">Troca, doa ou empresta roupa com outros estudantes e reduz o desperdício têxtil.</p>
-    </div>
+    <!-- Áudio de apoio (opcional) -->
+    <audio
+      id="bg-audio"
+      src="./assets/audio_info.mp3"
+      loop
+      preload="auto"
+    ></audio>
 
-    <!-- Controlos para o Cartaz 1 (O Problema) -->
-    <div id="controls-poster-1" class="controls-bar hidden">
-      <button id="btn-water" class="action-btn active">💧 Água</button>
-      <button id="btn-co2" class="action-btn">☁️ CO₂</button>
-      <button id="btn-toggle-anim" class="action-btn">⏸️ Pausar</button>
-    </div>
+    <!-- Cena MindAR + A-Frame -->
+    <a-scene
+      mindar-image="imageTargetSrc: ./assets/targets.mind;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-assets>
+        <a-asset-item
+          id="model-lixo"
+          src="./assets/lixo_textil.glb"
+        ></a-asset-item>
+        <a-asset-item
+          id="model-ciclo"
+          src="./assets/ciclo_eco.glb"
+        ></a-asset-item>
+      </a-assets>
 
-    <!-- Controlos para o Cartaz 2 (A Solução) -->
-    <div id="controls-poster-2" class="controls-bar hidden">
-      <button id="btn-more-info" class="action-btn primary">♻️ Como Ajudar (EcoWear)</button>
-      <button id="btn-toggle-anim-2" class="action-btn">⏸️ Pausar</button>
-    </div>
-  </div>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-  <!-- Áudio de apoio (opcional, se ainda não tiveres o mp3 não impede o resto de funcionar) -->
-  <audio id="bg-audio" src="./assets/audio_info.mp3" loop preload="auto"></audio>
+      <!-- Luzes -->
+      <a-light type="ambient" color="#ffffff" intensity="1.3"></a-light>
+      <a-light type="directional" position="1 2 3" intensity="1.1"></a-light>
 
-  <!-- Cena MindAR + A-Frame -->
-  <a-scene
-    mindar-image="imageTargetSrc: ./assets/targets.mind;"
-    color-space="sRGB"
-    renderer="colorManagement: true, physicallyCorrectLights"
-    vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false"
-  >
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-
-    <!-- Luzes -->
-    <a-light type="ambient" color="#ffffff" intensity="1.2"></a-light>
-    <a-light type="directional" position="1 2 2" intensity="1"></a-light>
-
-    <!-- ================= CARTAZ 1 (targetIndex: 0) - O Problema ================= -->
-    <a-entity id="target-poster-1" mindar-image-target="targetIndex: 0">
-      <!-- Forma 3D simples (cubo vermelho a rodar) -->
-      <a-box
-        id="entity-lixo"
-        position="0 -0.15 0.15"
-        scale="0.35 0.35 0.35"
-        color="#d9534f"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"
-      ></a-box>
-
-      <!-- Painel de Dados: Água (visível por defeito) -->
-      <a-entity id="panel-water" position="0 0.45 0.15">
-        <a-plane width="1.1" height="0.35" color="#0b3c5d" opacity="0.9"></a-plane>
-        <a-text
-          value="1 t-shirt de algodao:\n~2.700 litros de agua"
-          align="center"
-          color="#ffffff"
-          width="2"
-          position="0 0 0.01"
-        ></a-text>
+      <!-- ================= CARTAZ 1 (targetIndex: 0) - Impacto Fast Fashion ================= -->
+      <a-entity id="target-poster-1" mindar-image-target="targetIndex: 0">
+        <a-entity
+          id="entity-lixo"
+          gltf-model="#model-lixo"
+          position="0 0 0.05"
+          scale="0.38 0.38 0.38"
+          animation="property: position; from: 0 0 0.05; to: 0 0 0.09; dir: alternate; loop: true; dur: 2800; easing: easeInOutSine"
+        ></a-entity>
       </a-entity>
 
-      <!-- Painel de Dados: CO2 (escondido inicialmente) -->
-      <a-entity id="panel-co2" position="0 0.45 0.15" visible="false">
-        <a-plane width="1.1" height="0.35" color="#7a2021" opacity="0.9"></a-plane>
-        <a-text
-          value="Emissao estimada:\n~6 a 8 kg de CO2"
-          align="center"
-          color="#ffffff"
-          width="2"
-          position="0 0 0.01"
-        ></a-text>
+      <!-- ================= CARTAZ 2 (targetIndex: 1) - Ciclo da Doação ================= -->
+      <a-entity id="target-poster-2" mindar-image-target="targetIndex: 1">
+        <a-entity
+          id="entity-ciclo"
+          gltf-model="#model-ciclo"
+          position="0 0 0.05"
+          scale="0.38 0.38 0.38"
+          animation="property: position; from: 0 0 0.05; to: 0 0 0.09; dir: alternate; loop: true; dur: 2800; easing: easeInOutSine"
+        ></a-entity>
       </a-entity>
-    </a-entity>
+    </a-scene>
 
-    <!-- ================= CARTAZ 2 (targetIndex: 1) - A Solução ================= -->
-    <a-entity id="target-poster-2" mindar-image-target="targetIndex: 1">
-      <!-- Forma 3D simples (anel verde a rodar) -->
-      <a-torus
-        id="entity-ciclo"
-        position="0 -0.1 0.15"
-        radius="0.22"
-        radius-tubular="0.055"
-        color="#2e7d32"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 5000; easing: linear"
-      ></a-torus>
-
-      <!-- Painel Informativo -->
-      <a-entity id="panel-solucao" position="0 0.48 0.15">
-        <a-plane width="1.15" height="0.35" color="#1b5e20" opacity="0.9"></a-plane>
-        <a-text
-          value="Reutilizar reduz residuos!\nDa nova vida a tua roupa."
-          align="center"
-          color="#ffffff"
-          width="2"
-          position="0 0 0.01"
-        ></a-text>
-      </a-entity>
-    </a-entity>
-  </a-scene>
-
-  <script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
