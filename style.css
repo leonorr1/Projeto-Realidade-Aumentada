@@ -72,10 +72,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px;
   align-self: center;
+  max-width: calc(100vw - 24px);
   background: rgba(15, 15, 15, 0.58);
-  padding: 6px;
+  padding: 5px;
   border-radius: 100px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(14px);
@@ -85,13 +87,14 @@ body {
 
 .action-btn {
   pointer-events: auto;
-  padding: 9px 18px;
+  padding: 8px 13px;
   border-radius: 100px;
   border: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }

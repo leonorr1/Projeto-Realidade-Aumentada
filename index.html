@@ -19,44 +19,31 @@
     <div id="ui-overlay">
       <div id="top-bar">
         <span id="status-badge">Aponta a câmara para um dos cartazes</span>
-        <button id="btn-audio" class="icon-btn" title="Ligar/Desligar Áudio">
-          🔇
-        </button>
       </div>
 
-      <!-- Cartão de informação / CTA -->
+      <!-- Cartão de informação -->
       <div id="info-card" class="hidden">
         <button id="btn-close-card" class="close-btn">&times;</button>
         <h3 id="card-title">EcoWear</h3>
-        <p id="card-text">
-          Troca, doa ou empresta roupa com outros estudantes e reduz o
-          desperdício têxtil.
-        </p>
+        <p id="card-text"></p>
       </div>
 
       <!-- Controlos para o Cartaz 1 (Impacto Fast Fashion) -->
       <div id="controls-poster-1" class="controls-bar hidden">
-        <button id="btn-water" class="action-btn active">Água</button>
-        <button id="btn-co2" class="action-btn">CO₂</button>
-        <button id="btn-toggle-anim" class="action-btn">Pausar</button>
+        <button class="action-btn info-btn" data-info="agua">Água</button>
+        <button class="action-btn info-btn" data-info="co2">CO₂</button>
+        <button class="action-btn info-btn" data-info="reciclagem">Reciclagem</button>
+        <button class="action-btn info-btn" data-info="ue">UE</button>
       </div>
 
       <!-- Controlos para o Cartaz 2 (Ciclo da Doação) -->
       <div id="controls-poster-2" class="controls-bar hidden">
-        <button id="btn-more-info" class="action-btn primary">
-          Como ajudar
-        </button>
-        <button id="btn-toggle-anim-2" class="action-btn">Pausar</button>
+        <button class="action-btn info-btn" data-info="etapa1">1. Entrega</button>
+        <button class="action-btn info-btn" data-info="etapa2">2. Triagem</button>
+        <button class="action-btn info-btn" data-info="etapa3">3. Destino</button>
+        <button class="action-btn info-btn" data-info="etapa4">4. Descarte</button>
       </div>
     </div>
-
-    <!-- Áudio de apoio (opcional) -->
-    <audio
-      id="bg-audio"
-      src="./assets/audio_info.mp3"
-      loop
-      preload="auto"
-    ></audio>
 
     <!-- Cena MindAR + A-Frame -->
     <a-scene
@@ -90,7 +77,6 @@
           gltf-model="#model-lixo"
           position="0 0 0.05"
           scale="0.38 0.38 0.38"
-          animation="property: position; from: 0 0 0.05; to: 0 0 0.09; dir: alternate; loop: true; dur: 2800; easing: easeInOutSine"
         ></a-entity>
       </a-entity>
 
@@ -101,7 +87,6 @@
           gltf-model="#model-ciclo"
           position="0 0 0.05"
           scale="0.38 0.38 0.38"
-          animation="property: position; from: 0 0 0.05; to: 0 0 0.09; dir: alternate; loop: true; dur: 2800; easing: easeInOutSine"
         ></a-entity>
       </a-entity>
     </a-scene>
