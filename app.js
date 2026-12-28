@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Cartaz 1 — Lixo Têxtil & Fast Fashion
     agua: {
       title: "Pegada Hídrica (2.700 L)",
-      text: "Uma única t-shirt de algodão consome cerca de 2.700 litros de água na produção — o equivalente ao que uma pessoa bebe em 2,5 anos.",
+      text: "Uma única t-shirt de algodão consome cerca de 2.700 litros de água na produção, o equivalente ao que uma pessoa bebe em 2,5 anos.",
     },
     co2: {
       title: "Emissões de CO₂ (até 8%)",
